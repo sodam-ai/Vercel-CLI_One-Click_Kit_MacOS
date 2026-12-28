@@ -22,3 +22,6 @@ __pycache__/
 .ruff_cache/
 .DS_Store
 *.zip
+
+# 도구가 만드는 상태 폴더
+.omc/

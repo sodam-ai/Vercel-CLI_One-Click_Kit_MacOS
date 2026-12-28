@@ -120,10 +120,12 @@ This is the first screen before anything has been installed. The image was rende
 
 ## 8. Getting the kit
 
-1. On the [GitHub repository](https://github.com/sodam-ai/Vercel-CLI_One-Click_Kit_MacOS), click the green **Code** button → **Download ZIP**. You can download it without a GitHub account. If the page does not open, get the ZIP file from your instructor or distributor.
-2. Double-click the ZIP file in Finder. A folder appears.
-3. We recommend renaming the folder to `vercel-kit` and putting it in your **Documents** folder. The instructions below assume this location.
+1. On the [latest release](https://github.com/sodam-ai/Vercel-CLI_One-Click_Kit_MacOS/releases/latest) page, download `Vercel-CLI_One-Click_Kit_MacOS.zip` under **Assets**. You can download it without a GitHub account. If the page does not open, get the ZIP file from your instructor or distributor.
+2. Double-click the ZIP file in Finder. A `vercel-kit` folder appears.
+3. We recommend putting the `vercel-kit` folder in your **Documents** folder. The instructions below assume this location.
 4. Keep the files in the folder **together**. Moving only one of them stops the kit from working.
+
+You can also use the green **Code** button → **Download ZIP** on the [repository](https://github.com/sodam-ai/Vercel-CLI_One-Click_Kit_MacOS). The folder is then named `…-main`, so rename it to `vercel-kit`. That download also includes changes made after the release.
 
 Only run a ZIP from the address above or from someone you trust.
 
@@ -604,7 +606,7 @@ General users can skip this chapter.
 
 - **Build:** there is no build step. No external Python packages are installed.
 - **Automated tests:** the kit ships no test files.
-- **Distribution:** the kit is not a program uploaded to a server; it is handed out through GitHub's Download ZIP or as a ZIP file.
+- **Distribution:** the kit is not a program uploaded to a server; it is handed out as the ZIP file on GitHub Releases. The ZIP is made from the commit to be tagged with `git archive --format=zip --prefix=vercel-kit/`, which keeps the permission to run.
 - **Updating GitHub:** nothing is pushed straight to `main`; make a branch and merge it with a pull request. Before pushing, use `git status` and `git ls-files` to check there is no `.env`, `.vercel/` or key file.
 
 After changing something, check the syntax from the kit folder.
@@ -692,14 +694,14 @@ Use `배포 삭제`. It is hard to undo, so check the address carefully.
 ## 23. Changes
 
 <details>
-<summary><b>2026-12-28 — Manual added, two behaviour problems fixed</b> (click to open)</summary>
+<summary><b>2026-12-28 — v1.0.0, first release: manual added, two behaviour problems fixed</b> (click to open)</summary>
 
 - Added `README.md`, `README.en.md` and a screen image (`docs/images/dashboard.png`)
 - **Fix 1:** results and follow-up questions that the Vercel CLI shows in Terminal were hidden. Account check, deployment list, the question before deleting a domain and others could be invisible.
   - What changed: when a command fails, the status box now shows only a general message; read the detailed cause in the English text in Terminal.
 - **Fix 2:** the `.env.local` created by `프로젝트 연결` or `변수 받기` stopped later actions such as `미리보기 배포`. A file holding only what the CLI writes by itself now passes; it stops if there are other values or if `.vercelignore` or `.nowignore` has a `!` rule.
 - Both fixes are in `kit.py` and were compared before and after in simulated runs with stand-in tools.
-- Removed sentences meant for other tools from `사용안내.txt` and `명령목록.txt`, and put the kit on GitHub for the first time.
+- Removed sentences meant for other tools from `사용안내.txt` and `명령목록.txt`, put the kit on GitHub for the first time and made the `v1.0.0` release.
 - History before it was put on GitHub cannot be verified.
 
 </details>

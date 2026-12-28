@@ -120,10 +120,12 @@ Mac에서 Vercel 명령줄 도구를 **버튼 클릭**과 **터미널 확인 입
 
 ## 8. 다운로드 방법
 
-1. [GitHub 저장소](https://github.com/sodam-ai/Vercel-CLI_One-Click_Kit_MacOS)에서 초록색 **Code** 버튼 → **Download ZIP**을 누릅니다. GitHub 계정이 없어도 받을 수 있습니다. 페이지가 열리지 않으면 강사나 배포자에게 ZIP 파일을 받으세요.
-2. Finder에서 ZIP 파일을 더블클릭하면 폴더가 생깁니다.
-3. 폴더 이름을 `vercel-kit`으로 바꿔 **문서** 폴더에 두는 것을 권장합니다. 아래 설명은 이 위치를 기준으로 합니다.
+1. [최신 릴리스](https://github.com/sodam-ai/Vercel-CLI_One-Click_Kit_MacOS/releases/latest) 화면의 **Assets**에서 `Vercel-CLI_One-Click_Kit_MacOS.zip`을 받습니다. GitHub 계정이 없어도 받을 수 있습니다. 페이지가 열리지 않으면 강사나 배포자에게 ZIP 파일을 받으세요.
+2. Finder에서 ZIP 파일을 더블클릭하면 `vercel-kit` 폴더가 생깁니다.
+3. `vercel-kit` 폴더를 **문서** 폴더에 두는 것을 권장합니다. 아래 설명은 이 위치를 기준으로 합니다.
 4. 폴더 안의 파일은 **함께** 두세요. 하나만 옮기면 실행되지 않습니다.
+
+[저장소](https://github.com/sodam-ai/Vercel-CLI_One-Click_Kit_MacOS)의 초록색 **Code** 버튼 → **Download ZIP**으로도 받을 수 있습니다. 이때는 폴더 이름이 `…-main`으로 생기니 `vercel-kit`으로 바꾸세요. 이쪽에는 릴리스 뒤에 고친 내용도 들어 있습니다.
 
 위 주소나 믿을 수 있는 사람에게서 받은 ZIP만 실행하세요.
 
@@ -604,7 +606,7 @@ vercel-kit/
 
 - **빌드:** 빌드 단계가 없습니다. 외부 Python 패키지도 설치하지 않습니다.
 - **자동 테스트:** 키트에 포함된 테스트 파일은 없습니다.
-- **배포:** 이 키트는 서버에 올리는 프로그램이 아니라 GitHub의 Download ZIP 또는 ZIP 파일로 전달합니다.
+- **배포:** 이 키트는 서버에 올리는 프로그램이 아니라 GitHub 릴리스의 ZIP 파일로 전달합니다. ZIP은 태그할 커밋에서 `git archive --format=zip --prefix=vercel-kit/`로 만들어 실행 권한을 유지합니다.
 - **GitHub 반영:** `main`에 직접 올리지 않고 브랜치를 만들어 PR로 합칩니다. 올리기 전에 `git status`와 `git ls-files`로 `.env`, `.vercel/`, 키 파일이 없는지 확인합니다.
 
 수정한 뒤에는 키트 폴더에서 문법을 확인합니다.
@@ -692,14 +694,14 @@ unzip -l ../vercel-cli-kit-mac.zip
 ## 23. 업데이트 내용
 
 <details>
-<summary><b>2026-12-28 — 설명서 추가, 동작 문제 2건 수정</b> (눌러서 펼치기)</summary>
+<summary><b>2026-12-28 — v1.0.0 첫 릴리스: 설명서 추가, 동작 문제 2건 수정</b> (눌러서 펼치기)</summary>
 
 - `README.md`, `README.en.md`, 화면 그림(`docs/images/dashboard.png`) 추가
 - **수정 1:** Vercel CLI가 터미널에 보여 주는 결과와 추가 질문이 가려지던 문제. 계정 확인, 배포 목록, 도메인 삭제 확인 질문 등이 보이지 않을 수 있었습니다.
   - 달라진 점: 명령이 실패하면 상태 칸에는 일반 안내만 나오고, 자세한 원인은 터미널의 영어 문장으로 확인합니다.
 - **수정 2:** `프로젝트 연결`·`변수 받기`가 만드는 `.env.local` 때문에 다음 `미리보기 배포` 등이 중단되던 문제. CLI가 스스로 적는 내용만 있으면 통과시키고, 다른 값이 있거나 `.vercelignore`·`.nowignore`에 `!` 규칙이 있으면 중단합니다.
 - 두 수정은 `kit.py`에 있으며, 가짜 도구를 쓴 모의 실행으로 수정 전·후를 비교했습니다.
-- `사용안내.txt`, `명령목록.txt`에서 다른 도구용 문장을 정리하고 GitHub 저장소에 처음 올렸습니다.
+- `사용안내.txt`, `명령목록.txt`에서 다른 도구용 문장을 정리하고 GitHub 저장소에 처음 올리고 `v1.0.0` 릴리스를 만들었습니다.
 - GitHub에 올리기 전의 이력은 기록이 없어 확인할 수 없습니다.
 
 </details>

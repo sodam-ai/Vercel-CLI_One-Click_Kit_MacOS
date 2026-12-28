@@ -1,0 +1,42 @@
+번호 / 분류 / 버튼 / 동작  ·  ~는 선택한 폴더에서 실행, ?는 터미널에서 묻는 값입니다.
+doctor는 설치 경로 확인, folder는 폴더 선택입니다. npm은 키트 전용 위치에 Vercel CLI를 설치하거나 제거합니다.
+01 / 시작 / 설치 경로 점검 / doctor
+02 / 시작 / 실습 폴더 선택 / folder
+03 / 설치와 계정 / Node.js 설치 / brew install node@24
+04 / 설치와 계정 / CLI 설치·업데이트 / npm install
+05 / 설치와 계정 / 버전 / vercel --version
+06 / 설치와 계정 / 로그인 / vercel login
+07 / 설치와 계정 / 계정 확인 / vercel whoami
+08 / 설치와 계정 / 로그아웃 / vercel logout
+09 / 설치와 계정 / 팀 목록 / vercel teams ls
+10 / 설치와 계정 / 팀 바꾸기 / vercel switch
+11 / 프로젝트 / 새 프로젝트 시작 / ~ vercel init
+12 / 프로젝트 / 프로젝트 연결 / ~ vercel link
+13 / 프로젝트 / 설정 받기 / ~ vercel pull
+14 / 프로젝트 / 내 Mac에서 실행 / ~ vercel dev
+15 / 프로젝트 / 대시보드 열기 / ~ vercel open
+16 / 배포 관리 / 배포 목록 / ~ vercel ls
+17 / 배포 관리 / 상세 / ~ vercel inspect ?배포주소
+18 / 배포 관리 / 빌드 기록 / ~ vercel inspect ?배포주소 --logs
+19 / 배포 관리 / 실행 로그 / ~ vercel logs ?배포주소
+20 / 배포 관리 / 도움말 / vercel --help
+21 / 환경과 도메인 / 환경변수 목록 / ~ vercel env ls
+22 / 환경과 도메인 / 환경변수 추가 / ~ vercel env add ?이름
+23 / 환경과 도메인 / 변수 받기 / ~ vercel env pull .env.local
+24 / 환경과 도메인 / 도메인 목록 / vercel domains ls
+25 / 환경과 도메인 / DNS 확인 / vercel dns ls ?도메인
+26 / 공개 / 미리보기 배포 / ~ vercel deploy
+27 / 공개 / 운영 배포 / ~ vercel deploy --prod
+28 / 공개 / 다시 배포 / ~ vercel redeploy ?배포주소
+29 / 공개 / 운영으로 승격 / ~ vercel promote ?배포주소
+30 / 공개 / 되돌리기 / ~ vercel rollback ?배포주소
+31 / 공개 / 별칭 연결 / ~ vercel alias set ?배포주소 ?도메인
+32 / 공개 / 도메인 추가 / ~ vercel domains add ?도메인
+33 / 삭제 / 배포 삭제 / ~ vercel remove ?배포주소
+34 / 삭제 / 환경변수 삭제 / ~ vercel env rm ?이름 ?환경
+35 / 삭제 / 도메인 삭제 / vercel domains rm ?도메인
+36 / 삭제 / 전용 CLI 제거 / npm uninstall
+37 / 설정 관리 / 전역 설정 정리 / 로컬 관리 · 전역 설정 정리 (대상 확인 필수)
+38 / 설정 관리 / 키트 연결 정리 / 로컬 관리 · 키트 연결 정리 (대상 확인 필수)
+39 / 설정 관리 / 선택 폴더 연결 정리 / 로컬 관리 · 선택 폴더 연결 정리 (대상 확인 필수)
+40 / 도움말 / 오류별 해결 방법 / 오류 안내 열기

@@ -195,7 +195,8 @@ def explain(code,raw=b''):
 
 def run(args, cwd=HOME, out=None, capture=False):
     print('→',shlex.join(args),flush=True)
-    interactive=args[1] in ('auth','login','logout','dev','init','link','switch','repo','pr','issue','gist','codespace','env','secrets','deploy','db','functions','migration','start','stop','remove','install','upgrade','uninstall')
+    # Vercel CLI prints results and follow-up questions on stderr, so never hide it.
+    interactive=CLI=='vercel' or args[1] in ('auth','login','logout','dev','init','link','switch','repo','pr','issue','gist','codespace','env','secrets','deploy','db','functions','migration','start','stop','remove','install','upgrade','uninstall')
     result = subprocess.run(args,cwd=cwd,env=ENV,stdout=subprocess.PIPE if capture else out,
                             stderr=subprocess.STDOUT if capture else (None if interactive else subprocess.PIPE))
     if result.returncode:
@@ -270,6 +271,14 @@ def packages(spec):
             print(mode,*report,sep='\n',file=f)
     return summary
 
+def token_only(path):
+    # `vercel link` creates .env.local by itself, holding only a short-lived Vercel token,
+    # and `vercel deploy` never uploads that file. Any other line in it still blocks.
+    if CLI!='vercel' or path.is_symlink() or not path.is_file() or path.stat().st_size>16384:
+        return False
+    lines = [x.strip() for x in path.read_text(encoding='utf8',errors='replace').splitlines()]
+    return all(not x or x=='# Created by Vercel CLI' or x.startswith('VERCEL_OIDC_TOKEN=') for x in lines)
+
 def guard(p):
     if not any((p/n).is_file() for n in ('package.json','vercel.json','index.html','requirements.txt','pyproject.toml','next.config.js','go.mod')):
         raise ValueError('프로젝트 루트 파일이 없습니다. 사용안내.txt를 확인하세요.')
@@ -278,7 +287,7 @@ def guard(p):
         for n in dirs+files:
             if (Path(root)/n).is_symlink():
                 raise ValueError('링크가 포함된 폴더입니다. 별도 실습 사본을 사용하세요.')
-            if re.search(r'^([.]env($|[.])|[.]npmrc$|[.]ssh$|id_rsa|id_ed25519|credentials|service.account)|[.](pem|key|p12|pfx)$',n,re.I):
+            if re.search(r'^([.]env($|[.])|[.]npmrc$|[.]ssh$|id_rsa|id_ed25519|credentials|service.account)|[.](pem|key|p12|pfx)$',n,re.I) and not (Path(root)/n==p/'.env.local' and token_only(p/'.env.local')):
                 raise ValueError('민감 파일 의심 항목이 있습니다. 비밀값이 없는 실습 사본만 사용하세요.')
         dirs[:]=[d for d in dirs if d not in ('.git','node_modules','.next','.vercel')]
 
@@ -499,7 +508,7 @@ def task(index):
     if CLI=='supabase' and args[1:3]==['db','push']:
         confirm('먼저 변경 예정 목록을 조회합니다')
         run(args+['--dry-run'],cwd)
-    if CLI=='vercel' and args[1:3]==['env','pull'] and os.path.lexists(cwd/'.env.local'):
+    if CLI=='vercel' and args[1:3]==['env','pull'] and os.path.lexists(cwd/'.env.local') and not token_only(cwd/'.env.local'):
         raise ValueError('기존 .env.local 보호를 위해 중단했습니다.')
     if CLI=='supabase' and args[1:]==['start']:
         confirm('로컬 컨테이너를 시작하고 이미지 다운로드 및 키 출력이 발생할 수 있습니다. 화면 공유를 끄세요','시작')

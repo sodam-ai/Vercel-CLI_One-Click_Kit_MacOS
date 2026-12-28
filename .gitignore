@@ -1,0 +1,24 @@
+# 비밀값·로컬 설정
+.env
+.env.*
+.vercel/
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*
+
+# 작업 기록 (올리지 않음)
+.remember/
+.claude/
+CHECKPOINT.md
+AUDIT.log
+progress.txt
+
+# 만들어지는 파일
+__pycache__/
+*.pyc
+.ruff_cache/
+.DS_Store
+*.zip

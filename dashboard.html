@@ -1,0 +1,40 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mac 실습 도구</title>
+<!-- theme-source: fallback - offline classroom package -->
+<style>
+:root{color-scheme:light;--bg:#f6f7fa;--ink:#15263b;--line:#bdcada;--card:white;--blue:#174bbc;--wash:#e5edff}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101923;--ink:#eff5ff;--line:#526783;--card:#192737;--blue:#a7c9ff;--wash:#203754}
+*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:clamp(14px,4vw,46px);background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,sans-serif;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+nav{text-align:right}small,a{color:var(--blue);font-weight:700}h1,h2{margin:0;text-wrap:balance;letter-spacing:-.035em}h1{font-size:clamp(28px,5vw,44px)}h2{font-size:18px;margin-bottom:10px}aside{background:var(--wash);padding:20px;border-radius:14px}p{margin:6px 0 14px}fieldset{min-width:0;margin:0;border:0;padding:0}section,details{padding:22px 0;border-bottom:1px solid var(--line)}
+button,summary{cursor:pointer;font:inherit}button{margin:3px;max-width:98%;background:var(--card);color:inherit;padding:10px 16px;border:1px solid var(--line);border-radius:9px;min-height:46px;word-break:keep-all;overflow-wrap:anywhere}
+button:hover,button[aria-pressed=true],section:first-child button:first-of-type{background:var(--blue);color:var(--bg)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;max-height:22rem;overflow:auto}button:disabled{opacity:.65;cursor:wait}
+@media(max-width:480px){section button{width:97%;text-align:left}}
+@media(prefers-reduced-motion:no-preference){button{transition:background-color .16s,color .16s}}
+.lesson ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,178px),1fr));gap:16px;padding:0;list-style:none}.lesson figure{margin:10px 0;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px}.lesson figure div{color:var(--blue);font-size:15px;letter-spacing:1px}.lesson hr{border:0;border-top:1px solid var(--line)}.lesson figcaption{padding:6px 8px;margin-top:8px;border-radius:6px;background:var(--wash);text-align:center;font-weight:600}.lesson progress{width:95%}</style></head><body><nav aria-label="화면 밝기"><button aria-label="밝은 화면" data-mode="light">☀</button><button aria-label="어두운 화면" data-mode="dark">☾</button></nav>
+<main><!--KIT--><details class="lesson"><summary>그림으로 따라 하기 · 4단계</summary><p>실습 순서를 그린 예시입니다. 아래 그림은 눌러도 실행되지 않습니다.</p><ol><li><strong>1 · 설치와 계정</strong><figure><div aria-hidden="true">● ● ●<hr><i>✓</i> ━━━<br>○ ━━</div><figcaption>CLI 설치·업데이트</figcaption></figure>먼저 Node.js를 준비합니다.</li><li><strong>2 · 로그인</strong><figure><div aria-hidden="true">● ● ●<hr><code>› ▪▪▪▪<br>✓ ━━━</code></div><figcaption>계정 확인</figcaption></figure>실습 계정과 팀을 확인합니다.</li><li><strong>3 · 프로젝트</strong><figure><div aria-hidden="true">● ● ●<hr>▱ ━━━<br>└ ▱ ━━</div><figcaption>프로젝트 연결</figcaption></figure>비밀 파일이 없는 실습 사본을 선택합니다.</li><li><strong>4 · 공개</strong><figure><div aria-hidden="true">● ● ●<hr>✓ ━━━<br>✓ ━━</div><figcaption>미리보기 배포</figcaption></figure>파일을 외부로 전송합니다. 허락받은 경우에만 진행합니다.</li></ol></details><!--ERRORS--></main><footer>선택 후 터미널을 확인하세요. 상태는 약 2초마다 바뀝니다. 종료는 터미널에서 Control+C입니다.</footer>
+<script>
+const modes=document.querySelectorAll('[data-mode]');
+function choose(mode){document.documentElement.dataset.theme=mode;for(const b of modes)b.setAttribute('aria-pressed',String(b.dataset.mode===mode))}
+let initial=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+try{initial=localStorage.getItem('kitTheme')||initial}catch{}
+choose(initial);for(const b of modes)b.onclick=()=>{choose(b.dataset.mode);try{localStorage.setItem('kitTheme',b.dataset.mode)}catch{}};
+const panel=document.querySelector('aside'), buttons=document.querySelector('fieldset');
+async function update(){
+ try{
+  const response=await fetch('/state',{cache:'no-store',signal:typeof AbortSignal!=='undefined' && AbortSignal.timeout ? AbortSignal.timeout(5000) : undefined});
+  if(!response.ok)throw Error();
+  const state=await response.json();
+  panel.querySelector('pre').textContent=state.text;
+  panel.querySelector('p').textContent='작업 폴더 · '+state.folder;
+  const title=panel.querySelector('b');
+  title.textContent=title.textContent.split(' · ')[0]+' · '+(state.installed?'설치 경로 확인됨':'설치 경로 없음');
+  document.querySelector('details pre').textContent=state.recent.join('\n');
+  buttons.disabled=state.busy;
+ }catch{
+  buttons.disabled=true;
+  panel.querySelector('pre').textContent='연결을 확인할 수 없습니다. 터미널을 확인하거나 수동 새로고침을 누르세요.';
+ }finally{setTimeout(update,2000)}
+}
+if(panel && window.location.protocol==='http:')update();
+</script></body></html>

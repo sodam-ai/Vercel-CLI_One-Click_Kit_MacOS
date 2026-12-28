@@ -120,7 +120,7 @@ Mac에서 Vercel 명령줄 도구를 **버튼 클릭**과 **터미널 확인 입
 
 ## 8. 다운로드 방법
 
-1. [GitHub 저장소](https://github.com/sodam-ai/Vercel-CLI_One-Click_Kit_MacOS)에서 초록색 **Code** 버튼 → **Download ZIP**을 누릅니다. 페이지가 없다고(404) 나오면 접근 권한이 없는 것이니 강사나 배포자에게 ZIP 파일을 받으세요.
+1. [GitHub 저장소](https://github.com/sodam-ai/Vercel-CLI_One-Click_Kit_MacOS)에서 초록색 **Code** 버튼 → **Download ZIP**을 누릅니다. GitHub 계정이 없어도 받을 수 있습니다. 페이지가 열리지 않으면 강사나 배포자에게 ZIP 파일을 받으세요.
 2. Finder에서 ZIP 파일을 더블클릭하면 폴더가 생깁니다.
 3. 폴더 이름을 `vercel-kit`으로 바꿔 **문서** 폴더에 두는 것을 권장합니다. 아래 설명은 이 위치를 기준으로 합니다.
 4. 폴더 안의 파일은 **함께** 두세요. 하나만 옮기면 실행되지 않습니다.

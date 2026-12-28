@@ -1,6 +1,6 @@
 """macOS classroom kit. All action arguments come from the local Terminal."""
 import time, hashlib, stat
-import collections, datetime, html, http.server, json, os, queue, re, secrets
+import collections, datetime, fnmatch, html, http.server, json, os, queue, re, secrets
 import shlex, shutil, subprocess, sys, threading, urllib.parse, webbrowser
 from pathlib import Path
 
@@ -272,12 +272,17 @@ def packages(spec):
     return summary
 
 def token_only(path):
-    # `vercel link` creates .env.local by itself, holding only a short-lived Vercel token,
-    # and `vercel deploy` never uploads that file. Any other line in it still blocks.
+    # `vercel link` and `vercel env pull` write .env.local by themselves: a header, a comment
+    # listing variable names, and a short-lived token. Any other line in it still blocks.
+    # `vercel deploy` skips that file unless .vercelignore takes it back with "!".
     if CLI!='vercel' or path.is_symlink() or not path.is_file() or path.stat().st_size>16384:
         return False
+    ignore = path.parent/'.vercelignore'
+    rules = ignore.read_text(encoding='utf8',errors='replace').splitlines() if ignore.is_file() else []
+    if any(r.strip().startswith('!') and fnmatch.fnmatchcase(path.name.lower(), r.strip()[1:].rstrip('/').split('/')[-1].lower()) for r in rules):
+        return False
     lines = [x.strip() for x in path.read_text(encoding='utf8',errors='replace').splitlines()]
-    return all(not x or x=='# Created by Vercel CLI' or x.startswith('VERCEL_OIDC_TOKEN=') for x in lines)
+    return all(not x or x=='# Created by Vercel CLI' or x.startswith(('# vercel-env-pull: {','VERCEL_OIDC_TOKEN=')) for x in lines)
 
 def guard(p):
     if not any((p/n).is_file() for n in ('package.json','vercel.json','index.html','requirements.txt','pyproject.toml','next.config.js','go.mod')):

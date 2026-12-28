@@ -1,6 +1,6 @@
 """macOS classroom kit. All action arguments come from the local Terminal."""
 import time, hashlib, stat
-import collections, datetime, fnmatch, html, http.server, json, os, queue, re, secrets
+import collections, datetime, html, http.server, json, os, queue, re, secrets
 import shlex, shutil, subprocess, sys, threading, urllib.parse, webbrowser
 from pathlib import Path
 
@@ -271,15 +271,23 @@ def packages(spec):
             print(mode,*report,sep='\n',file=f)
     return summary
 
+def takes_back(folder):
+    # True if an upload ignore file might re-include a file Vercel skips by default.
+    # Instead of copying Vercel's matching rules, any non-comment line with "!" counts.
+    for root,dirs,files in os.walk(folder):
+        dirs[:]=[d for d in dirs if d not in ('.git','node_modules','.next','.vercel')]
+        for n in files:
+            if n.lower() in ('.vercelignore','.nowignore'):
+                rules = (Path(root)/n).read_text(encoding='utf8',errors='replace').splitlines()
+                if any('!' in r and not r.startswith('#') for r in rules):
+                    return True
+    return False
+
 def token_only(path):
     # `vercel link` and `vercel env pull` write .env.local by themselves: a header, a comment
-    # listing variable names, and a short-lived token. Any other line in it still blocks.
-    # `vercel deploy` skips that file unless .vercelignore takes it back with "!".
-    if CLI!='vercel' or path.is_symlink() or not path.is_file() or path.stat().st_size>16384:
-        return False
-    ignore = path.parent/'.vercelignore'
-    rules = ignore.read_text(encoding='utf8',errors='replace').splitlines() if ignore.is_file() else []
-    if any(r.strip().startswith('!') and fnmatch.fnmatchcase(path.name.lower(), r.strip()[1:].rstrip('/').split('/')[-1].lower()) for r in rules):
+    # listing variable names, and a short-lived token. Any other line in it still blocks,
+    # and so does an ignore rule that could put the file back into the upload.
+    if CLI!='vercel' or path.is_symlink() or not path.is_file() or path.stat().st_size>16384 or takes_back(path.parent):
         return False
     lines = [x.strip() for x in path.read_text(encoding='utf8',errors='replace').splitlines()]
     return all(not x or x=='# Created by Vercel CLI' or x.startswith(('# vercel-env-pull: {','VERCEL_OIDC_TOKEN=')) for x in lines)

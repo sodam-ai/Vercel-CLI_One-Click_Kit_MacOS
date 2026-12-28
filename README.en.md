@@ -528,7 +528,7 @@ flowchart TD
 | Secret file names | None of these names (upper or lower case): `.env`, or starting with `.env.` · starting with `id_rsa`, `id_ed25519`, `credentials`, `service-account` or `service_account` · `.npmrc`, `.ssh` · ending in `.pem` `.key` `.p12` `.pfx` |
 
 - The **inside** of `.git`, `node_modules`, `.next` and `.vercel` folders is not checked.
-- **One exception:** `.env.local` at the top of the folder passes if it holds only what the Vercel CLI writes by itself (the header, the `# vercel-env-pull:` note listing variable names, and `VERCEL_OIDC_TOKEN`). A single other line stops it. The [Vercel CLI leaves `.env.local` out of uploads by default](https://vercel.com/docs/deployments/build-features). If `.vercelignore` takes the file back in with `!`, there is no exception.
+- **One exception:** `.env.local` at the top of the folder passes if it holds only what the Vercel CLI writes by itself (the header, the `# vercel-env-pull:` note listing variable names, and `VERCEL_OIDC_TOKEN`). A single other line stops it. The [Vercel CLI leaves `.env.local` out of uploads by default](https://vercel.com/docs/deployments/build-features). However, if `.vercelignore` or `.nowignore` has any rule containing `!` (whatever file it points at), this exception is not applied and the action stops, because such a rule could put `.env.local` back into the upload.
 - `운영 배포` goes through all the same checks. `프로젝트 연결`, `설정 받기` and `내 Mac에서 실행` check the root file, symbolic links and secret file names. `설정 받기` also checks the link information.
 
 ### What the kit does not protect you from
@@ -653,7 +653,7 @@ Before handing it out, check that the list from the second command has no `.env`
 | `먼저 실습 폴더를 선택하세요.` (Choose a folder first) | No folder chosen | `실습 폴더 선택` |
 | `먼저 실습 폴더를 대상 프로젝트에 연결하세요.` (Link the folder first) | No link information | `프로젝트 연결` |
 | `프로젝트 루트 파일이 없습니다. …` (No project root file) | No first file at the top of the folder | Add `index.html` or similar, or choose the sub-folder made by `새 프로젝트 시작`, then run `프로젝트 연결`. |
-| `민감 파일 의심 항목이 있습니다. …` (Possible secret file) | `.env`, key files and so on (an example's `.env.example` counts too) | "Moving hidden files" below |
+| `민감 파일 의심 항목이 있습니다. …` (Possible secret file) | `.env`, key files and so on (an example's `.env.example` counts too); `.env.local` also counts if `.vercelignore` has a `!` rule | "Moving hidden files" below |
 | `링크가 포함된 폴더입니다. …` (Folder contains a link) | A symbolic link is inside | Copy only the files into a new folder without links |
 | `기존 .env.local 보호를 위해 중단했습니다.` (Stopped to protect .env.local) | `.env.local` holds other values | "Moving hidden files" below, then `변수 받기` |
 | `중단 또는 실패 (number) · 터미널의 첫 오류와 대상 폴더를 확인하세요. …` (Stopped or failed) | The command itself failed | Read **the English error in Terminal**. The screen does not show the detailed cause. |
@@ -697,7 +697,7 @@ Use `배포 삭제`. It is hard to undo, so check the address carefully.
 - Added `README.md`, `README.en.md` and a screen image (`docs/images/dashboard.png`)
 - **Fix 1:** results and follow-up questions that the Vercel CLI shows in Terminal were hidden. Account check, deployment list, the question before deleting a domain and others could be invisible.
   - What changed: when a command fails, the status box now shows only a general message; read the detailed cause in the English text in Terminal.
-- **Fix 2:** the `.env.local` created by `프로젝트 연결` or `변수 받기` stopped later actions such as `미리보기 배포`. A file holding only what the CLI writes by itself now passes; it stops if there are other values or if `.vercelignore` takes the file back in.
+- **Fix 2:** the `.env.local` created by `프로젝트 연결` or `변수 받기` stopped later actions such as `미리보기 배포`. A file holding only what the CLI writes by itself now passes; it stops if there are other values or if `.vercelignore` or `.nowignore` has a `!` rule.
 - Both fixes are in `kit.py` and were compared before and after in simulated runs with stand-in tools.
 - Removed sentences meant for other tools from `사용안내.txt` and `명령목록.txt`, and put the kit on GitHub for the first time.
 - History before it was put on GitHub cannot be verified.

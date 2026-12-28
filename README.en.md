@@ -120,7 +120,7 @@ This is the first screen before anything has been installed. The image was rende
 
 ## 8. Getting the kit
 
-1. On the [GitHub repository](https://github.com/sodam-ai/Vercel-CLI_One-Click_Kit_MacOS), click the green **Code** button → **Download ZIP**. If the page is not found (404), you do not have access; get the ZIP file from your instructor or distributor.
+1. On the [GitHub repository](https://github.com/sodam-ai/Vercel-CLI_One-Click_Kit_MacOS), click the green **Code** button → **Download ZIP**. You can download it without a GitHub account. If the page does not open, get the ZIP file from your instructor or distributor.
 2. Double-click the ZIP file in Finder. A folder appears.
 3. We recommend renaming the folder to `vercel-kit` and putting it in your **Documents** folder. The instructions below assume this location.
 4. Keep the files in the folder **together**. Moving only one of them stops the kit from working.
